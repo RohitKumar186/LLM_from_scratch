@@ -99,3 +99,24 @@ One of the most fascinating proofs of successful embedding training is vector ma
 King - Man + Woman ≈ Queen
 
 This demonstrates that the vectors have encoded abstract concepts like "masculinity" and "femininity" into specific dimensions.
+
+## Self-Attention Mechanism (Key, Query, Value)
+
+In this stage of the project, the core Self-Attention mechanism used in Large Language Models (LLMs) was implemented from scratch.
+
+What was covered
+Understanding the role of Queries (Q), Keys (K), and Values (V).
+Converting input tokens into vector embeddings.
+Creating learnable weight matrices for Q, K, and V.
+Computing attention scores using Query-Key similarity.
+Applying softmax to obtain attention weights.
+Generating contextual token representations through weighted Value vectors.
+Understanding how self-attention enables a model to focus on relevant words within a sequence.
+Learning Outcomes
+Built a fundamental component of Transformer architecture.
+Learned how contextual understanding is achieved in modern LLMs.
+Developed the foundation required for Multi-Head Attention and full Transformer implementation.
+Gained practical experience implementing attention mechanisms using Python and PyTorch.
+Project Progress
+
+This module marks an important milestone in building an LLM from scratch, moving from basic token embeddings to context-aware representations that allow the model to understand relationships between words in a sequence.
