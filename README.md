@@ -100,23 +100,55 @@ King - Man + Woman ≈ Queen
 
 This demonstrates that the vectors have encoded abstract concepts like "masculinity" and "femininity" into specific dimensions.
 
-## Self-Attention Mechanism (Key, Query, Value)
+## 🧠 AttentionHead.ipynb — What's Covered
 
-In this stage of the project, the core Self-Attention mechanism used in Large Language Models (LLMs) was implemented from scratch.
+### 1. Simplified Self Attention
+- Manually computed dot-product attention scores for a single token
+- Normalized scores using basic division and then `torch.softmax`
+- Computed the final context vector using weighted sum of inputs
 
-What was covered
-Understanding the role of Queries (Q), Keys (K), and Values (V).
-Converting input tokens into vector embeddings.
-Creating learnable weight matrices for Q, K, and V.
-Computing attention scores using Query-Key similarity.
-Applying softmax to obtain attention weights.
-Generating contextual token representations through weighted Value vectors.
-Understanding how self-attention enables a model to focus on relevant words within a sequence.
-Learning Outcomes
-Built a fundamental component of Transformer architecture.
-Learned how contextual understanding is achieved in modern LLMs.
-Developed the foundation required for Multi-Head Attention and full Transformer implementation.
-Gained practical experience implementing attention mechanisms using Python and PyTorch.
-Project Progress
+### 2. Self Attention (with Learnable Weights)
+- Introduced trainable weight matrices `W_query`, `W_key`, `W_value`
+- Projected inputs into query, key, value vectors
+- Computed scaled dot-product attention: `softmax(QKᵀ / √d_k) * V`
+- Implemented as a clean `SelfAttention` PyTorch class (using `nn.Parameter`)
+- Upgraded to `SelfAttentionS1` using `nn.Linear` instead of raw parameters
 
-This module marks an important milestone in building an LLM from scratch, moving from basic token embeddings to context-aware representations that allow the model to understand relationships between words in a sequence.
+### 3. Causal Attention (Masked Attention)
+- Applied a lower-triangular mask to prevent tokens from attending to future positions
+- First approach: element-wise masking + row normalization
+- Efficient approach: filled upper triangle with `-inf` before softmax (no data leakage)
+- Added **Dropout** for regularization
+
+### 4. Multi-Head Attention
+- Split projections across multiple heads using `.view()` and `.transpose()`
+- Each head independently computes scaled dot-product attention
+- Concatenated all head outputs and passed through an output projection layer `out_proj`
+- Registered a causal mask as a buffer for efficiency
+
+---
+
+## 🔧 Tech Stack
+
+- Python 3.13
+- PyTorch
+- Jupyter Notebook (VS Code)
+
+---
+
+## 📌 Progress
+
+- [x] Tokenization from scratch
+- [x] Simplified Self Attention
+- [x] Self Attention with weight matrices
+- [x] Causal (Masked) Attention
+- [x] Multi-Head Attention
+- [ ] Feed Forward Network
+- [ ] Full Transformer Block
+- [ ] GPT Architecture
+
+---
+
+## 🙋 About
+
+Self-learning project to deeply understand how LLMs like GPT work by building every component from scratch — no shortcuts, no black boxes.
